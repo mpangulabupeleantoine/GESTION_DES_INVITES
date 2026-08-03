@@ -1,7 +1,8 @@
 from django.db import models
 from django.utils import timezone
-from tables.models import TableReception
 from django.core.exceptions import ValidationError
+
+from tables.models import TableReception
 
 
 class Invitation(models.Model):
@@ -13,7 +14,7 @@ class Invitation(models.Model):
         ("GROUP", "Groupe"),
     ]
 
-    # Table de réception associée
+
     table = models.ForeignKey(
         TableReception,
         on_delete=models.CASCADE,
@@ -21,7 +22,7 @@ class Invitation(models.Model):
         verbose_name="Table de réception"
     )
 
-    # Généré automatiquement
+
     numero_invitation = models.CharField(
         max_length=20,
         unique=True,
@@ -29,13 +30,13 @@ class Invitation(models.Model):
         verbose_name="Numéro d'invitation"
     )
 
-    # Nom de l'invité ou responsable du groupe
+
     nom_invite = models.CharField(
         max_length=200,
         verbose_name="Nom de l'invité"
     )
 
-    # Facultatif
+
     telephone = models.CharField(
         max_length=30,
         blank=True,
@@ -43,7 +44,7 @@ class Invitation(models.Model):
         verbose_name="Téléphone"
     )
 
-    # Type d'invitation
+
     type_invitation = models.CharField(
         max_length=20,
         choices=TYPE_INVITATION,
@@ -51,28 +52,65 @@ class Invitation(models.Model):
         verbose_name="Type d'invitation"
     )
 
-    # Nombre de personnes représentées par cette invitation
+
     nombre_personnes = models.PositiveIntegerField(
         default=1,
         verbose_name="Nombre de personnes"
     )
 
-    # Présence à l'événement
+
     present = models.BooleanField(
         default=False,
         verbose_name="Présent"
     )
 
-    # Facultatif
+
     remarque = models.TextField(
         blank=True,
         null=True,
         verbose_name="Remarque"
     )
 
+
     date_creation = models.DateTimeField(
         auto_now_add=True
     )
+
+
+    def clean(self):
+        """
+        Vérifie si la table possède encore
+        suffisamment de places.
+        """
+
+        if not self.table:
+            return
+
+
+        places_actuelles = self.table.places_occupees()
+
+
+        # Lors d'une modification,
+        # on retire l'ancien nombre de personnes
+        if self.pk:
+            places_actuelles -= self.nombre_personnes
+
+
+        nouveau_total = (
+            places_actuelles
+            + self.nombre_personnes
+        )
+
+
+        if (
+            nouveau_total > self.table.capacite
+            and not self.table.depassement_autorise
+        ):
+            raise ValidationError(
+                f"La table {self.table.nom} "
+                f"ne possède plus assez de places."
+            )
+
 
 
     def save(self, *args, **kwargs):
@@ -81,20 +119,45 @@ class Invitation(models.Model):
 
             annee = timezone.now().year
 
-            dernier_numero = Invitation.objects.count() + 1
+            dernier_numero = (
+                Invitation.objects.count() + 1
+            )
 
             self.numero_invitation = (
                 f"INV-{annee}-{dernier_numero:04d}"
             )
 
+
+        self.full_clean()
+
         super().save(*args, **kwargs)
 
 
+
+    @property
+    def statut_presence(self):
+        """
+        Retourne le texte de présence.
+        """
+
+        if self.present:
+            return "Présent"
+
+        return "Absent"
+
+
+
     def __str__(self):
-        return f"{self.numero_invitation} - {self.nom_invite}"
+        return (
+            f"{self.numero_invitation} - "
+            f"{self.nom_invite}"
+        )
+
 
 
     class Meta:
         verbose_name = "Invitation"
         verbose_name_plural = "Invitations"
-        ordering = ["numero_invitation"]
+        ordering = [
+            "numero_invitation"
+        ]

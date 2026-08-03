@@ -9,7 +9,10 @@ class TableReceptionAdmin(admin.ModelAdmin):
         "nom",
         "evenement",
         "capacite",
-        "depassement_autorise",
+        "places_occupees_admin",
+        "places_restantes_admin",
+        "taux_occupation_admin",
+        "etat_table_admin",
     )
 
     list_filter = (
@@ -21,3 +24,28 @@ class TableReceptionAdmin(admin.ModelAdmin):
         "nom",
         "evenement__nom",
     )
+
+    ordering = (
+        "evenement",
+        "nom",
+    )
+
+    readonly_fields = (
+        "date_creation",
+    )
+
+    @admin.display(description="Places occupées")
+    def places_occupees_admin(self, obj):
+        return obj.places_occupees()
+
+    @admin.display(description="Places restantes")
+    def places_restantes_admin(self, obj):
+        return obj.places_restantes()
+
+    @admin.display(description="Taux d'occupation")
+    def taux_occupation_admin(self, obj):
+        return f"{obj.taux_occupation()} %"
+
+    @admin.display(description="Table complète", boolean=True)
+    def etat_table_admin(self, obj):
+        return obj.est_complete()
