@@ -37,6 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    #les Applications du projet
+    'accounts',
+    'evenement',
+    'tables',
+    'invitation',
+    'dashboard',
+    'rapports',
+
 ]
 
 MIDDLEWARE = [
