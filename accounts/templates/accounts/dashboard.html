@@ -1,0 +1,159 @@
+{% extends "accounts/base.html" %}
+
+
+{% block title %}
+Tableau de bord
+{% endblock %}
+
+
+{% block content %}
+
+
+<nav class="navbar navbar-expand-lg bg-white dashboard-navbar">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="{% url 'accounts:dashboard' %}"
+        >
+            Gestion des invités
+        </a>
+
+
+        <div>
+
+            <span class="text-muted me-3">
+                {{ request.user.username }}
+            </span>
+
+            <a
+                href="{% url 'accounts:logout' %}"
+                class="btn btn-outline-danger btn-sm"
+            >
+                Déconnexion
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<main class="container dashboard-content">
+
+
+    <div class="card dashboard-card">
+
+        <div class="card-body p-4">
+
+            <h1 class="h3 fw-bold mb-2">
+                Bienvenue dans Gestion des invités
+            </h1>
+
+            <p class="text-muted mb-0">
+                Vous êtes connecté à votre espace de gestion.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="row g-4 mt-1">
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body">
+
+                    <h2 class="h5">
+                        Événements
+                    </h2>
+
+                    <p class="text-muted">
+                        Gérer les événements.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body">
+
+                    <h2 class="h5">
+                        Tables
+                    </h2>
+
+                    <p class="text-muted">
+                        Gérer les tables de réception.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body">
+
+                    <h2 class="h5">
+                        Invitations
+                    </h2>
+
+                    <p class="text-muted">
+                        Gérer les invitations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body">
+
+                    <h2 class="h5">
+                        Rapports
+                    </h2>
+
+                    <p class="text-muted">
+                        Consulter les rapports.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+{% endblock %}

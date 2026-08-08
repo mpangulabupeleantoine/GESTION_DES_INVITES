@@ -1,0 +1,127 @@
+{% extends "accounts/base.html" %}
+
+
+{% block title %}
+Connexion
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="card auth-card">
+
+        <div class="auth-header">
+
+            <h1>
+                Gestion des invités
+            </h1>
+
+            <p class="text-muted mb-0">
+                Connectez-vous à votre compte
+            </p>
+
+        </div>
+
+
+        <div class="auth-body">
+
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div
+                        class="alert alert-danger"
+                        role="alert"
+                    >
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <div class="mb-3">
+
+                    <label
+                        for="username"
+                        class="form-label"
+                    >
+                        Nom utilisateur
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-control"
+                        placeholder="Entrez votre nom utilisateur"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label
+                        for="password"
+                        class="form-label"
+                    >
+                        Mot de passe
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Entrez votre mot de passe"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-main w-100"
+                >
+                    Se connecter
+                </button>
+
+            </form>
+
+
+            <div class="text-center mt-4">
+
+                <span class="text-muted">
+                    Vous n'avez pas encore de compte ?
+                </span>
+
+                <br>
+
+                <a
+                    href="{% url 'accounts:register' %}"
+                    class="auth-link"
+                >
+                    Créer un compte
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
