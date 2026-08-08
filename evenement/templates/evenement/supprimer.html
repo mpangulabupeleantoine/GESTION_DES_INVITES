@@ -1,0 +1,89 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Supprimer {{ evenement.nom }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-5">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4 text-center">
+
+                    <div class="mb-3">
+
+                        <i class="bi bi-exclamation-triangle-fill text-danger"
+                           style="font-size: 4rem;"></i>
+
+                    </div>
+
+
+                    <h3 class="fw-bold">
+                        Supprimer l'événement ?
+                    </h3>
+
+
+                    <p class="text-muted mt-3">
+
+                        Vous êtes sur le point de supprimer :
+
+                    </p>
+
+
+                    <p class="fw-bold fs-5">
+                        « {{ evenement.nom }} »
+                    </p>
+
+
+                    <div class="alert alert-warning text-start">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        Cette action est définitive.
+                        Les données associées à cet événement
+                        pourront également être supprimées.
+
+                    </div>
+
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <div class="d-flex justify-content-center gap-2">
+
+                            <a href="{% url 'evenement:detail' evenement.pk %}"
+                               class="btn btn-outline-secondary">
+
+                                Annuler
+
+                            </a>
+
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+
+                                <i class="bi bi-trash"></i>
+                                Oui, supprimer
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

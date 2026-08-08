@@ -1,0 +1,234 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}{{ evenement.nom }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <a href="{% url 'evenement:liste' %}"
+               class="text-decoration-none">
+
+                <i class="bi bi-arrow-left"></i>
+                Retour aux événements
+
+            </a>
+
+            <h2 class="fw-bold mt-2 mb-0">
+                {{ evenement.nom }}
+            </h2>
+
+        </div>
+
+
+        <div class="d-flex gap-2">
+
+            <a href="{% url 'evenement:modifier' evenement.pk %}"
+               class="btn btn-warning">
+
+                <i class="bi bi-pencil"></i>
+                Modifier
+
+            </a>
+
+            <a href="{% url 'evenement:supprimer' evenement.pk %}"
+               class="btn btn-danger">
+
+                <i class="bi bi-trash"></i>
+                Supprimer
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm">
+
+                {% if evenement.image %}
+
+                    <img src="{{ evenement.image.url }}"
+                         class="card-img-top"
+                         style="max-height: 400px; object-fit: cover;"
+                         alt="{{ evenement.nom }}">
+
+                {% endif %}
+
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">
+                        Informations de l'événement
+                    </h5>
+
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <div class="text-muted small">
+                                DATE
+                            </div>
+
+                            <div class="fw-semibold">
+                                <i class="bi bi-calendar3"></i>
+                                {{ evenement.date|date:"d/m/Y" }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="text-muted small">
+                                HEURE
+                            </div>
+
+                            <div class="fw-semibold">
+                                <i class="bi bi-clock"></i>
+                                {{ evenement.heure|time:"H:i" }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="text-muted small">
+                                LIEU
+                            </div>
+
+                            <div class="fw-semibold">
+                                <i class="bi bi-geo-alt"></i>
+                                {{ evenement.lieu }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <div class="text-muted small">
+                                ORGANISATEUR
+                            </div>
+
+                            <div class="fw-semibold">
+
+                                {% if evenement.organisateur %}
+                                    {{ evenement.organisateur }}
+                                {% else %}
+                                    Non renseigné
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12">
+
+                            <div class="text-muted small">
+                                STATUT
+                            </div>
+
+                            <div class="mt-1">
+
+                                {% if evenement.statut == "OUVERT" %}
+
+                                    <span class="badge bg-success">
+                                        Ouvert
+                                    </span>
+
+                                {% elif evenement.statut == "PREPARATION" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        En préparation
+                                    </span>
+
+                                {% elif evenement.statut == "TERMINE" %}
+
+                                    <span class="badge bg-secondary">
+                                        Terminé
+                                    </span>
+
+                                {% elif evenement.statut == "ANNULE" %}
+
+                                    <span class="badge bg-danger">
+                                        Annulé
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        {% if evenement.description %}
+
+                            <div class="col-12">
+
+                                <div class="text-muted small">
+                                    DESCRIPTION
+                                </div>
+
+                                <p class="mt-2 mb-0">
+                                    {{ evenement.description|linebreaksbr }}
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold">
+                        Tables de réception
+                    </h5>
+
+                    <p class="text-muted">
+                        Les tables de cet événement seront affichées ici.
+                    </p>
+
+                    <div class="alert alert-info mb-0">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        La gestion des tables sera ajoutée
+                        dans l'étape suivante.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

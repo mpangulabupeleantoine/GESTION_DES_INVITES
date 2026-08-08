@@ -1,9 +1,11 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
 
 from .forms import RegisterForm
+
+from evenement.models import Evenement
 
 
 def login_view(request):
@@ -30,12 +32,10 @@ def login_view(request):
                 "accounts:dashboard"
             )
 
-        else:
-
-            messages.error(
-                request,
-                "Nom d'utilisateur ou mot de passe incorrect."
-            )
+        messages.error(
+            request,
+            "Nom d'utilisateur ou mot de passe incorrect."
+        )
 
     return render(
         request,
@@ -87,7 +87,15 @@ def logout_view(request):
 @login_required
 def dashboard_view(request):
 
+    nombre_evenements = Evenement.objects.count()
+
+    evenements_recents = Evenement.objects.all()[:5]
+
     return render(
         request,
-        "accounts/dashboard.html"
+        "accounts/dashboard.html",
+        {
+            "nombre_evenements": nombre_evenements,
+            "evenements_recents": evenements_recents,
+        }
     )

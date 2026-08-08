@@ -1,51 +1,44 @@
 {% extends "accounts/base.html" %}
 
-
 {% block title %}
 Tableau de bord
 {% endblock %}
 
-
 {% block content %}
 
+<div class="container py-4">
 
-<nav class="navbar navbar-expand-lg bg-white dashboard-navbar">
+    <!-- Barre supérieure -->
 
-    <div class="container">
-
-        <a
-            class="navbar-brand fw-bold"
-            href="{% url 'accounts:dashboard' %}"
-        >
-            Gestion des invités
-        </a>
-
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
         <div>
 
-            <span class="text-muted me-3">
-                {{ request.user.username }}
-            </span>
+            <h2 class="fw-bold mb-1">
+                Tableau de bord
+            </h2>
 
-            <a
-                href="{% url 'accounts:logout' %}"
-                class="btn btn-outline-danger btn-sm"
-            >
-                Déconnexion
-            </a>
+            <p class="text-muted mb-0">
+                Bienvenue, {{ request.user.username }}
+            </p>
 
         </div>
 
+
+        <a
+            href="{% url 'accounts:logout' %}"
+            class="btn btn-outline-danger"
+        >
+            <i class="bi bi-box-arrow-right"></i>
+            Déconnexion
+        </a>
+
     </div>
 
-</nav>
 
+    <!-- Message de bienvenue -->
 
-
-<main class="container dashboard-content">
-
-
-    <div class="card dashboard-card">
+    <div class="card dashboard-card mb-4">
 
         <div class="card-body p-4">
 
@@ -54,7 +47,8 @@ Tableau de bord
             </h1>
 
             <p class="text-muted mb-0">
-                Vous êtes connecté à votre espace de gestion.
+                Gérez vos événements, vos tables et vos invitations
+                depuis votre espace de travail.
             </p>
 
         </div>
@@ -62,9 +56,12 @@ Tableau de bord
     </div>
 
 
+    <!-- Statistiques -->
 
-    <div class="row g-4 mt-1">
+    <div class="row g-4 mb-4">
 
+
+        <!-- Événements -->
 
         <div class="col-md-6 col-lg-3">
 
@@ -72,12 +69,78 @@ Tableau de bord
 
                 <div class="card-body">
 
-                    <h2 class="h5">
-                        Événements
-                    </h2>
+                    <div class="d-flex justify-content-between">
 
-                    <p class="text-muted">
-                        Gérer les événements.
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Événements
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ nombre_evenements }}
+                            </h2>
+
+                        </div>
+
+
+                        <div class="text-primary fs-1">
+
+                            <i class="bi bi-calendar-event"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'evenement:liste' %}"
+                        class="btn btn-sm btn-outline-primary mt-3"
+                    >
+                        Gérer les événements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Tables -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Tables
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                —
+                            </h2>
+
+                        </div>
+
+
+                        <div class="text-success fs-1">
+
+                            <i class="bi bi-grid-3x3-gap"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="text-muted small mt-3 mb-0">
+                        Gestion des tables à venir.
                     </p>
 
                 </div>
@@ -87,18 +150,40 @@ Tableau de bord
         </div>
 
 
+        <!-- Invitations -->
+
         <div class="col-md-6 col-lg-3">
 
             <div class="card dashboard-card h-100">
 
                 <div class="card-body">
 
-                    <h2 class="h5">
-                        Tables
-                    </h2>
+                    <div class="d-flex justify-content-between">
 
-                    <p class="text-muted">
-                        Gérer les tables de réception.
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Invitations
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                —
+                            </h2>
+
+                        </div>
+
+
+                        <div class="text-warning fs-1">
+
+                            <i class="bi bi-envelope"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="text-muted small mt-3 mb-0">
+                        Gestion des invitations à venir.
                     </p>
 
                 </div>
@@ -108,26 +193,7 @@ Tableau de bord
         </div>
 
 
-        <div class="col-md-6 col-lg-3">
-
-            <div class="card dashboard-card h-100">
-
-                <div class="card-body">
-
-                    <h2 class="h5">
-                        Invitations
-                    </h2>
-
-                    <p class="text-muted">
-                        Gérer les invitations.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
+        <!-- Rapports -->
 
         <div class="col-md-6 col-lg-3">
 
@@ -135,12 +201,32 @@ Tableau de bord
 
                 <div class="card-body">
 
-                    <h2 class="h5">
-                        Rapports
-                    </h2>
+                    <div class="d-flex justify-content-between">
 
-                    <p class="text-muted">
-                        Consulter les rapports.
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Rapports
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                —
+                            </h2>
+
+                        </div>
+
+
+                        <div class="text-danger fs-1">
+
+                            <i class="bi bi-bar-chart"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="text-muted small mt-3 mb-0">
+                        Rapports à venir.
                     </p>
 
                 </div>
@@ -148,12 +234,188 @@ Tableau de bord
             </div>
 
         </div>
-
 
     </div>
 
 
-</main>
+    <!-- Événements récents -->
 
+    <div class="card dashboard-card">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <h4 class="fw-bold mb-1">
+                        Événements récents
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Les derniers événements enregistrés.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{% url 'evenement:liste' %}"
+                    class="btn btn-outline-primary btn-sm"
+                >
+                    Voir tous
+                </a>
+
+            </div>
+
+
+            {% if evenements_recents %}
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Événement
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Lieu
+                                </th>
+
+                                <th>
+                                    Statut
+                                </th>
+
+                                <th class="text-end">
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for evenement in evenements_recents %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <strong>
+                                            {{ evenement.nom }}
+                                        </strong>
+
+                                    </td>
+
+
+                                    <td>
+                                        {{ evenement.date|date:"d/m/Y" }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ evenement.lieu }}
+                                    </td>
+
+
+                                    <td>
+
+                                        {% if evenement.statut == "OUVERT" %}
+
+                                            <span class="badge bg-success">
+                                                Ouvert
+                                            </span>
+
+                                        {% elif evenement.statut == "PREPARATION" %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                Préparation
+                                            </span>
+
+                                        {% elif evenement.statut == "TERMINE" %}
+
+                                            <span class="badge bg-secondary">
+                                                Terminé
+                                            </span>
+
+                                        {% elif evenement.statut == "ANNULE" %}
+
+                                            <span class="badge bg-danger">
+                                                Annulé
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <td class="text-end">
+
+                                        <a
+                                            href="{% url 'evenement:detail' evenement.pk %}"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            <i class="bi bi-eye"></i>
+                                            Voir
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+
+                    <i
+                        class="bi bi-calendar-x text-muted"
+                        style="font-size: 3rem;"
+                    ></i>
+
+                    <h5 class="mt-3">
+                        Aucun événement
+                    </h5>
+
+                    <p class="text-muted">
+                        Commencez par créer votre premier événement.
+                    </p>
+
+
+                    <a
+                        href="{% url 'evenement:creer' %}"
+                        class="btn btn-primary"
+                    >
+                        <i class="bi bi-plus-lg"></i>
+                        Créer un événement
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}
