@@ -27,4 +27,9 @@ urlpatterns = [
         "evenements/",
         include("evenement.urls")
     ),
+
+path(
+    "tables/",
+    include("tables.urls")
+),
 ]

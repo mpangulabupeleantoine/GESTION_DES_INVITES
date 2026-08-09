@@ -1,0 +1,181 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+{{ table.nom }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="h3 mb-1">
+                <i class="bi bi-table"></i>
+                {{ table.nom }}
+            </h1>
+
+            <p class="text-muted mb-0">
+                Détails de la table de réception.
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'tables:liste' %}"
+            class="btn btn-secondary"
+        >
+            <i class="bi bi-arrow-left"></i>
+            Retour
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header">
+                    Informations générales
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Événement :</strong>
+                        {{ table.evenement.nom }}
+                    </p>
+
+                    <p>
+                        <strong>Nom de la table :</strong>
+                        {{ table.nom }}
+                    </p>
+
+                    <p>
+                        <strong>Capacité :</strong>
+                        {{ table.capacite }} personnes
+                    </p>
+
+                    <p>
+                        <strong>Dépassement autorisé :</strong>
+
+                        {% if table.depassement_autorise %}
+                            <span class="badge bg-warning text-dark">
+                                Oui
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                Non
+                            </span>
+                        {% endif %}
+
+                    </p>
+
+                    {% if table.description %}
+
+                        <p>
+                            <strong>Description :</strong><br>
+                            {{ table.description }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header">
+                    Occupation
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Places occupées :</strong>
+                        {{ table.places_occupees }}
+                    </p>
+
+                    <p>
+                        <strong>Places restantes :</strong>
+                        {{ table.places_restantes }}
+                    </p>
+
+                    <p>
+                        <strong>Taux d'occupation :</strong>
+                        {{ table.taux_occupation }} %
+                    </p>
+
+
+                    <div class="progress mb-3">
+
+                        <div
+                            class="progress-bar"
+                            role="progressbar"
+                            style="width: {{ table.taux_occupation }}%;"
+                        >
+                            {{ table.taux_occupation }} %
+                        </div>
+
+                    </div>
+
+
+                    {% if table.est_complete %}
+
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Cette table est complète.
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i>
+                            Des places sont encore disponibles.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="mt-4 d-flex gap-2">
+
+        <a
+            href="{% url 'tables:modifier' table.pk %}"
+            class="btn btn-primary"
+        >
+            <i class="bi bi-pencil"></i>
+            Modifier
+        </a>
+
+        <a
+            href="{% url 'tables:supprimer' table.pk %}"
+            class="btn btn-danger"
+        >
+            <i class="bi bi-trash"></i>
+            Supprimer
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
