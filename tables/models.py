@@ -1,4 +1,5 @@
 from django.db import models
+
 from evenement.models import Evenement
 
 
@@ -13,6 +14,7 @@ class TableReception(models.Model):
 
     nom = models.CharField(
         max_length=100,
+        unique=True,
         verbose_name="Nom de la table"
     )
 
@@ -36,7 +38,6 @@ class TableReception(models.Model):
         auto_now_add=True
     )
 
-
     def places_occupees(self):
         """
         Calcule le nombre total de personnes
@@ -48,7 +49,6 @@ class TableReception(models.Model):
             for invitation in self.invitations.all()
         )
 
-
     def places_restantes(self):
         """
         Calcule les places restantes.
@@ -57,7 +57,6 @@ class TableReception(models.Model):
         reste = self.capacite - self.places_occupees()
 
         return max(reste, 0)
-
 
     def taux_occupation(self):
         """
@@ -72,14 +71,12 @@ class TableReception(models.Model):
             2
         )
 
-
     def est_complete(self):
         """
         Vérifie si la table est pleine.
         """
 
         return self.places_occupees() >= self.capacite
-
 
     def peut_accueillir(self, nombre_personnes):
         """
@@ -97,10 +94,8 @@ class TableReception(models.Model):
 
         return nouvelle_total <= self.capacite
 
-
     def __str__(self):
         return f"{self.nom} - {self.evenement.nom}"
-
 
     class Meta:
         verbose_name = "Table de réception"

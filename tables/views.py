@@ -7,26 +7,51 @@ from .models import TableReception
 
 @login_required
 def table_liste(request):
-    tables = TableReception.objects.select_related("evenement").all()
+
+    recherche = request.GET.get(
+        "recherche",
+        ""
+    ).strip()
+
+    tables = TableReception.objects.select_related(
+        "evenement"
+    ).all()
+
+    if recherche:
+
+        tables = tables.filter(
+            nom__icontains=recherche
+        )
 
     return render(
         request,
         "tables/liste.html",
         {
             "tables": tables,
+            "recherche": recherche,
         },
     )
 
 
 @login_required
 def table_creer(request):
+
     if request.method == "POST":
-        form = TableReceptionForm(request.POST)
+
+        form = TableReceptionForm(
+            request.POST
+        )
 
         if form.is_valid():
+
             form.save()
-            return redirect("tables:liste")
+
+            return redirect(
+                "tables:liste"
+            )
+
     else:
+
         form = TableReceptionForm()
 
     return render(
@@ -41,8 +66,11 @@ def table_creer(request):
 
 @login_required
 def table_detail(request, pk):
+
     table = get_object_or_404(
-        TableReception.objects.select_related("evenement"),
+        TableReception.objects.select_related(
+            "evenement"
+        ),
         pk=pk,
     )
 
@@ -57,22 +85,33 @@ def table_detail(request, pk):
 
 @login_required
 def table_modifier(request, pk):
-    table = get_object_or_404(TableReception, pk=pk)
+
+    table = get_object_or_404(
+        TableReception,
+        pk=pk
+    )
 
     if request.method == "POST":
+
         form = TableReceptionForm(
             request.POST,
             instance=table,
         )
 
         if form.is_valid():
+
             form.save()
+
             return redirect(
                 "tables:detail",
                 pk=table.pk,
             )
+
     else:
-        form = TableReceptionForm(instance=table)
+
+        form = TableReceptionForm(
+            instance=table
+        )
 
     return render(
         request,
@@ -87,11 +126,19 @@ def table_modifier(request, pk):
 
 @login_required
 def table_supprimer(request, pk):
-    table = get_object_or_404(TableReception, pk=pk)
+
+    table = get_object_or_404(
+        TableReception,
+        pk=pk
+    )
 
     if request.method == "POST":
+
         table.delete()
-        return redirect("tables:liste")
+
+        return redirect(
+            "tables:liste"
+        )
 
     return render(
         request,

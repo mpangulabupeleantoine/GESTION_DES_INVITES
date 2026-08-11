@@ -6,164 +6,299 @@ Tables de réception
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="container-fluid">
 
-    <div>
-        <h1 class="h3 mb-1">
-            <i class="bi bi-grid-3x3-gap"></i>
-            Tables de réception
-        </h1>
+    <!-- EN-TÊTE -->
 
-        <p class="text-muted mb-0">
-            Gestion des tables et de leur capacité.
-        </p>
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="h3 mb-1">
+
+                <i class="bi bi-grid-3x3-gap"></i>
+
+                Tables de réception
+
+            </h1>
+
+            <p class="text-muted mb-0">
+
+                Gestion des tables et de leur capacité.
+
+            </p>
+
+        </div>
+
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+
+            <a
+                href="{% url 'accounts:dashboard' %}"
+                class="btn btn-outline-secondary"
+            >
+
+                <i class="bi bi-arrow-left"></i>
+
+                Tableau de bord
+
+            </a>
+
+            <a
+                href="{% url 'tables:creer' %}"
+                class="btn btn-primary"
+            >
+
+                <i class="bi bi-plus-circle"></i>
+
+                Nouvelle table
+
+            </a>
+
+        </div>
+
     </div>
 
-    <div class="d-flex gap-2">
 
-        <a
-            href="{% url 'accounts:dashboard' %}"
-            class="btn btn-outline-secondary"
-        >
-            <i class="bi bi-arrow-left"></i>
-            Retour au tableau de bord
-        </a>
+    <!-- RECHERCHE -->
 
-        <a
-            href="{% url 'tables:creer' %}"
-            class="btn btn-primary"
-        >
-            <i class="bi bi-plus-circle"></i>
-            Nouvelle table
-        </a>
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form
+                method="get"
+                class="row g-2 align-items-end"
+            >
+
+                <div class="col-md-10">
+
+                    <label
+                        for="recherche"
+                        class="form-label fw-semibold"
+                    >
+
+                        Rechercher une table
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="recherche"
+                        id="recherche"
+                        value="{{ recherche }}"
+                        class="form-control"
+                        placeholder="Entrez le nom de la table..."
+                    >
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+
+                        <i class="bi bi-search"></i>
+
+                        Rechercher
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if recherche %}
+
+                <div class="mt-3">
+
+                    <span class="text-muted">
+
+                        Résultat pour :
+
+                    </span>
+
+                    <strong>
+
+                        "{{ recherche }}"
+
+                    </strong>
+
+                    <a
+                        href="{% url 'tables:liste' %}"
+                        class="btn btn-sm btn-outline-secondary ms-2"
+                    >
+
+                        <i class="bi bi-x-circle"></i>
+
+                        Effacer
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
 
     </div>
 
-</div>
 
+    <!-- LISTE DES TABLES -->
 
-{% if tables %}
+    {% if tables %}
 
-    <div class="row g-4">
+        <div class="row g-4">
 
-        {% for table in tables %}
+            {% for table in tables %}
 
-            <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4">
 
-                <div class="card h-100 shadow-sm">
+                    <div class="card h-100 shadow-sm border-0">
 
-                    <div class="card-body">
+                        <div class="card-body">
 
-                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="d-flex justify-content-between align-items-start">
 
-                            <h5 class="card-title mb-0">
-                                <i class="bi bi-table"></i>
-                                {{ table.nom }}
-                            </h5>
+                                <h5 class="card-title mb-0">
 
-                            {% if table.est_complete %}
+                                    <i class="bi bi-table"></i>
 
-                                <span class="badge bg-danger">
-                                    Complète
-                                </span>
+                                    {{ table.nom }}
 
-                            {% else %}
+                                </h5>
 
-                                <span class="badge bg-success">
-                                    Disponible
-                                </span>
+                                {% if table.est_complete %}
 
-                            {% endif %}
+                                    <span class="badge bg-danger">
 
-                        </div>
+                                        Complète
 
-                        <hr>
+                                    </span>
 
-                        <p class="mb-2">
-                            <strong>Événement :</strong><br>
-                            {{ table.evenement.nom }}
-                        </p>
+                                {% else %}
 
-                        <p class="mb-2">
-                            <strong>Capacité :</strong>
-                            {{ table.capacite }} personnes
-                        </p>
+                                    <span class="badge bg-success">
 
-                        <p class="mb-2">
-                            <strong>Occupées :</strong>
-                            {{ table.places_occupees }}
-                        </p>
+                                        Disponible
 
-                        <p class="mb-2">
-                            <strong>Restantes :</strong>
-                            {{ table.places_restantes }}
-                        </p>
+                                    </span>
 
-                        <div class="mb-3">
-
-                            <div class="d-flex justify-content-between">
-
-                                <small>
-                                    Occupation
-                                </small>
-
-                                <small>
-                                    {{ table.taux_occupation }} %
-                                </small>
+                                {% endif %}
 
                             </div>
 
-                            <div class="progress">
+                            <hr>
 
-                                <div
-                                    class="progress-bar"
-                                    role="progressbar"
-                                    style="width: {{ table.taux_occupation }}%;"
-                                    aria-valuenow="{{ table.taux_occupation }}"
-                                    aria-valuemin="0"
-                                    aria-valuemax="100"
-                                >
+                            <p class="mb-2">
+
+                                <strong>Événement :</strong><br>
+
+                                {{ table.evenement.nom }}
+
+                            </p>
+
+                            <p class="mb-2">
+
+                                <strong>Capacité :</strong>
+
+                                {{ table.capacite }} personnes
+
+                            </p>
+
+                            <p class="mb-2">
+
+                                <strong>Occupées :</strong>
+
+                                {{ table.places_occupees }}
+
+                            </p>
+
+                            <p class="mb-2">
+
+                                <strong>Restantes :</strong>
+
+                                {{ table.places_restantes }}
+
+                            </p>
+
+                            <div class="mb-3">
+
+                                <div class="d-flex justify-content-between">
+
+                                    <small>
+                                        Occupation
+                                    </small>
+
+                                    <small>
+                                        {{ table.taux_occupation }} %
+                                    </small>
+
+                                </div>
+
+                                <div class="progress">
+
+                                    <div
+                                        class="progress-bar"
+                                        role="progressbar"
+                                        style="width: {{ table.taux_occupation }}%;"
+                                        aria-valuenow="{{ table.taux_occupation }}"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                    >
+                                    </div>
+
                                 </div>
 
                             </div>
 
-                        </div>
+                            {% if table.depassement_autorise %}
 
+                                <span class="badge bg-warning text-dark mb-3">
 
-                        {% if table.depassement_autorise %}
+                                    Dépassement autorisé
 
-                            <span class="badge bg-warning text-dark mb-3">
-                                Dépassement autorisé
-                            </span>
+                                </span>
 
-                        {% endif %}
+                            {% endif %}
 
+                            <div class="d-flex gap-2">
 
-                        <div class="d-flex gap-2">
+                                <a
+                                    href="{% url 'tables:detail' table.pk %}"
+                                    class="btn btn-outline-primary btn-sm"
+                                >
 
-                            <a
-                                href="{% url 'tables:detail' table.pk %}"
-                                class="btn btn-outline-primary btn-sm"
-                            >
-                                <i class="bi bi-eye"></i>
-                                Voir
-                            </a>
+                                    <i class="bi bi-eye"></i>
 
-                            <a
-                                href="{% url 'tables:modifier' table.pk %}"
-                                class="btn btn-outline-secondary btn-sm"
-                            >
-                                <i class="bi bi-pencil"></i>
-                                Modifier
-                            </a>
+                                    Voir
 
-                            <a
-                                href="{% url 'tables:supprimer' table.pk %}"
-                                class="btn btn-outline-danger btn-sm"
-                            >
-                                <i class="bi bi-trash"></i>
-                                Supprimer
-                            </a>
+                                </a>
+
+                                <a
+                                    href="{% url 'tables:modifier' table.pk %}"
+                                    class="btn btn-outline-secondary btn-sm"
+                                >
+
+                                    <i class="bi bi-pencil"></i>
+
+                                    Modifier
+
+                                </a>
+
+                                <a
+                                    href="{% url 'tables:supprimer' table.pk %}"
+                                    class="btn btn-outline-danger btn-sm"
+                                >
+
+                                    <i class="bi bi-trash"></i>
+
+                                    Supprimer
+
+                                </a>
+
+                            </div>
 
                         </div>
 
@@ -171,34 +306,62 @@ Tables de réception
 
                 </div>
 
-            </div>
-
-        {% endfor %}
-
-    </div>
-
-{% else %}
-
-    <div class="alert alert-info text-center">
-
-        <i class="bi bi-info-circle"></i>
-
-        Aucune table n'a encore été créée.
-
-        <div class="mt-3">
-
-            <a
-                href="{% url 'tables:creer' %}"
-                class="btn btn-primary"
-            >
-                <i class="bi bi-plus-circle"></i>
-                Créer la première table
-            </a>
+            {% endfor %}
 
         </div>
 
-    </div>
+    {% else %}
 
-{% endif %}
+        <div class="alert alert-info text-center">
+
+            <i class="bi bi-info-circle"></i>
+
+            {% if recherche %}
+
+                Aucune table ne correspond à votre recherche.
+
+            {% else %}
+
+                Aucune table n'a encore été créée.
+
+            {% endif %}
+
+            <div class="mt-3">
+
+                {% if recherche %}
+
+                    <a
+                        href="{% url 'tables:liste' %}"
+                        class="btn btn-outline-secondary"
+                    >
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Voir toutes les tables
+
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'tables:creer' %}"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="bi bi-plus-circle"></i>
+
+                        Créer la première table
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
 
 {% endblock %}

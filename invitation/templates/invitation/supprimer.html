@@ -1,0 +1,120 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+Supprimer l'invitation
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="h3 mb-1">
+            <i class="bi bi-trash"></i>
+            Supprimer l'invitation
+        </h1>
+
+        <p class="text-muted mb-0">
+            Confirmation de la suppression.
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'accounts:dashboard' %}"
+        class="btn btn-outline-secondary"
+    >
+        <i class="bi bi-arrow-left"></i>
+        Tableau de bord
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm border-danger">
+
+    <div class="card-body p-4 text-center">
+
+
+        <i
+            class="bi bi-exclamation-triangle text-danger"
+            style="font-size: 4rem;"
+        ></i>
+
+
+        <h3 class="mt-3">
+            Confirmer la suppression
+        </h3>
+
+
+        <p class="text-muted">
+
+            Voulez-vous vraiment supprimer l'invitation de
+
+            <strong>
+                {{ invitation.nom_invite }}
+            </strong>
+
+            ?
+
+        </p>
+
+
+        <div class="alert alert-warning">
+
+            <strong>
+                {{ invitation.numero_invitation }}
+            </strong>
+
+            — {{ invitation.nombre_personnes }} personne(s)
+
+        </div>
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+
+            <div class="d-flex justify-content-center gap-2">
+
+                <a
+                    href="{% url 'invitation:detail' invitation.pk %}"
+                    class="btn btn-secondary"
+                >
+                    <i class="bi bi-arrow-left"></i>
+                    Annuler
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    <i class="bi bi-trash"></i>
+                    Confirmer la suppression
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div class="mt-4">
+
+            <a
+                href="{% url 'accounts:dashboard' %}"
+                class="text-decoration-none"
+            >
+                <i class="bi bi-house"></i>
+                Retour au tableau de bord
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

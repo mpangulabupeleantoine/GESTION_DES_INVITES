@@ -6,6 +6,8 @@ from django.shortcuts import redirect, render
 from .forms import RegisterForm
 
 from evenement.models import Evenement
+from tables.models import TableReception
+from invitation.models import Invitation
 
 
 def login_view(request):
@@ -89,6 +91,29 @@ def dashboard_view(request):
 
     nombre_evenements = Evenement.objects.count()
 
+    nombre_tables = TableReception.objects.count()
+
+    nombre_invitations = Invitation.objects.count()
+
+    nombre_presents = Invitation.objects.filter(
+        present=True
+    ).count()
+
+    nombre_absents = Invitation.objects.filter(
+        present=False
+    ).count()
+
+    if nombre_invitations > 0:
+
+        taux_presence = round(
+            (nombre_presents / nombre_invitations) * 100,
+            1
+        )
+
+    else:
+
+        taux_presence = 0
+
     evenements_recents = Evenement.objects.all()[:5]
 
     return render(
@@ -96,6 +121,11 @@ def dashboard_view(request):
         "accounts/dashboard.html",
         {
             "nombre_evenements": nombre_evenements,
+            "nombre_tables": nombre_tables,
+            "nombre_invitations": nombre_invitations,
+            "nombre_presents": nombre_presents,
+            "nombre_absents": nombre_absents,
+            "taux_presence": taux_presence,
             "evenements_recents": evenements_recents,
         }
     )

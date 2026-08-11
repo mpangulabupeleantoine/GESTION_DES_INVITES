@@ -1,0 +1,470 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+Gestion des invitations
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="h3 mb-1">
+            <i class="bi bi-envelope"></i>
+            Gestion des invitations
+        </h1>
+
+        <p class="text-muted mb-0">
+            Gérez les invités, leurs tables et leur présence.
+        </p>
+
+    </div>
+
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'accounts:dashboard' %}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="bi bi-arrow-left"></i>
+            Tableau de bord
+        </a>
+
+        <a
+            href="{% url 'invitation:creer' %}"
+            class="btn btn-primary"
+        >
+            <i class="bi bi-plus-circle"></i>
+            Nouvelle invitation
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Recherche -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="get">
+
+            <div class="row g-2 align-items-end">
+
+                <div class="col-md-10">
+
+                    <label
+                        for="recherche"
+                        class="form-label fw-semibold"
+                    >
+                        Rechercher une invitation
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            name="recherche"
+                            id="recherche"
+                            class="form-control"
+                            placeholder="Nom de l'invité ou nom de la table..."
+                            value="{{ recherche }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+                        <i class="bi bi-search"></i>
+                        Rechercher
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Statistiques de la recherche -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+
+        <div class="card border-success shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Présents
+                        </p>
+
+                        <h2 class="fw-bold text-success mb-0">
+                            {{ nombre_presents }}
+                        </h2>
+
+                    </div>
+
+                    <i
+                        class="bi bi-person-check text-success"
+                        style="font-size: 2.5rem;"
+                    ></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-6">
+
+        <div class="card border-danger shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Absents
+                        </p>
+
+                        <h2 class="fw-bold text-danger mb-0">
+                            {{ nombre_absents }}
+                        </h2>
+
+                    </div>
+
+                    <i
+                        class="bi bi-person-x text-danger"
+                        style="font-size: 2.5rem;"
+                    ></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% if recherche %}
+
+<div class="alert alert-info mb-4">
+
+    <i class="bi bi-search"></i>
+
+    Résultat de la recherche pour :
+
+    <strong>
+        "{{ recherche }}"
+    </strong>
+
+</div>
+
+{% endif %}
+
+
+<!-- Liste des invitations -->
+
+<div class="card shadow-sm">
+
+    {% if invitations %}
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                N°
+                            </th>
+
+                            <th>
+                                Invité
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Personnes
+                            </th>
+
+                            <th>
+                                Table
+                            </th>
+
+                            <th>
+                                Événement
+                            </th>
+
+                            <th>
+                                Présence
+                            </th>
+
+                            <th class="text-end">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for invitation in invitations %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ invitation.numero_invitation }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ invitation.nom_invite }}
+                                </strong>
+
+                                {% if invitation.telephone %}
+
+                                    <br>
+
+                                    <small class="text-muted">
+                                        {{ invitation.telephone }}
+                                    </small>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if invitation.type_invitation == "SINGLE" %}
+
+                                    <span class="badge bg-primary">
+                                        Singleton
+                                    </span>
+
+                                {% elif invitation.type_invitation == "COUPLE" %}
+
+                                    <span class="badge bg-info text-dark">
+                                        Couple
+                                    </span>
+
+                                {% elif invitation.type_invitation == "FAMILY" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Famille
+                                    </span>
+
+                                {% elif invitation.type_invitation == "GROUP" %}
+
+                                    <span class="badge bg-secondary">
+                                        Groupe
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ invitation.nombre_personnes }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="badge bg-dark">
+
+                                    <i class="bi bi-grid-3x3-gap"></i>
+
+                                    {{ invitation.table.nom }}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ invitation.table.evenement.nom }}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if invitation.present %}
+
+                                    <span class="badge bg-success">
+
+                                        <i class="bi bi-check-circle"></i>
+
+                                        Présent
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+
+                                        <i class="bi bi-x-circle"></i>
+
+                                        Absent
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td class="text-end">
+
+                                <div class="d-flex justify-content-end gap-1">
+
+                                    <a
+                                        href="{% url 'invitation:detail' invitation.pk %}"
+                                        class="btn btn-sm btn-outline-primary"
+                                        title="Voir"
+                                    >
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+
+                                    <a
+                                        href="{% url 'invitation:modifier' invitation.pk %}"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        title="Modifier"
+                                    >
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+
+                                    <a
+                                        href="{% url 'invitation:supprimer' invitation.pk %}"
+                                        class="btn btn-sm btn-outline-danger"
+                                        title="Supprimer"
+                                    >
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="card-body text-center py-5">
+
+            <i
+                class="bi bi-envelope-x text-muted"
+                style="font-size: 3rem;"
+            ></i>
+
+
+            <h4 class="mt-3">
+                Aucune invitation trouvée
+            </h4>
+
+
+            {% if recherche %}
+
+                <p class="text-muted">
+                    Aucune invitation ne correspond à votre recherche.
+                </p>
+
+                <a
+                    href="{% url 'invitation:liste' %}"
+                    class="btn btn-outline-secondary"
+                >
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Réinitialiser la recherche
+                </a>
+
+            {% else %}
+
+                <p class="text-muted">
+                    Aucune invitation n'a encore été enregistrée.
+                </p>
+
+                <a
+                    href="{% url 'invitation:creer' %}"
+                    class="btn btn-primary"
+                >
+                    <i class="bi bi-plus-circle"></i>
+                    Créer la première invitation
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

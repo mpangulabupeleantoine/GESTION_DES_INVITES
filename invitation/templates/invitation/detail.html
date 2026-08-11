@@ -1,0 +1,261 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+Détail de l'invitation
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="h3 mb-1">
+            <i class="bi bi-envelope-open"></i>
+            Détail de l'invitation
+        </h1>
+
+        <p class="text-muted mb-0">
+            Informations de l'invité.
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'accounts:dashboard' %}"
+        class="btn btn-outline-secondary"
+    >
+        <i class="bi bi-arrow-left"></i>
+        Tableau de bord
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body p-4">
+
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="h4 mb-1">
+                    {{ invitation.nom_invite }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    {{ invitation.numero_invitation }}
+                </p>
+
+            </div>
+
+
+            {% if invitation.present %}
+
+                <span class="badge bg-success fs-6">
+                    <i class="bi bi-check-circle"></i>
+                    Présent
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-secondary fs-6">
+                    <i class="bi bi-dash-circle"></i>
+                    Absent
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-6">
+
+                <div class="border rounded p-3 h-100">
+
+                    <h5 class="mb-3">
+                        <i class="bi bi-person"></i>
+                        Informations de l'invité
+                    </h5>
+
+                    <p class="mb-2">
+                        <strong>Nom :</strong>
+                        {{ invitation.nom_invite }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Téléphone :</strong>
+
+                        {% if invitation.telephone %}
+                            {{ invitation.telephone }}
+                        {% else %}
+                            Non renseigné
+                        {% endif %}
+
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Nombre de personnes :</strong>
+                        {{ invitation.nombre_personnes }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="border rounded p-3 h-100">
+
+                    <h5 class="mb-3">
+                        <i class="bi bi-envelope"></i>
+                        Invitation
+                    </h5>
+
+                    <p class="mb-2">
+                        <strong>Numéro :</strong>
+                        {{ invitation.numero_invitation }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Type :</strong>
+                        {{ invitation.get_type_invitation_display }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Présence :</strong>
+                        {{ invitation.statut_presence }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="border rounded p-3 h-100">
+
+                    <h5 class="mb-3">
+                        <i class="bi bi-grid-3x3-gap"></i>
+                        Table de réception
+                    </h5>
+
+                    <p class="mb-2">
+                        <strong>Table :</strong>
+                        {{ invitation.table.nom }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Événement :</strong>
+                        {{ invitation.table.evenement.nom }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="border rounded p-3 h-100">
+
+                    <h5 class="mb-3">
+                        <i class="bi bi-calendar-event"></i>
+                        Événement
+                    </h5>
+
+                    <p class="mb-2">
+                        <strong>Nom :</strong>
+                        {{ invitation.table.evenement.nom }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Date :</strong>
+                        {{ invitation.table.evenement.date|date:"d/m/Y" }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if invitation.remarque %}
+
+            <div class="col-12">
+
+                <div class="alert alert-light border">
+
+                    <h5>
+                        <i class="bi bi-chat-left-text"></i>
+                        Remarque
+                    </h5>
+
+                    <p class="mb-0">
+                        {{ invitation.remarque }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <hr class="my-4">
+
+
+        <div class="d-flex justify-content-between">
+
+            <a
+                href="{% url 'accounts:dashboard' %}"
+                class="btn btn-outline-secondary"
+            >
+                <i class="bi bi-arrow-left"></i>
+                Tableau de bord
+            </a>
+
+
+            <div class="d-flex gap-2">
+
+                <a
+                    href="{% url 'invitation:liste' %}"
+                    class="btn btn-light"
+                >
+                    <i class="bi bi-list"></i>
+                    Liste
+                </a>
+
+                <a
+                    href="{% url 'invitation:modifier' invitation.pk %}"
+                    class="btn btn-primary"
+                >
+                    <i class="bi bi-pencil"></i>
+                    Modifier
+                </a>
+
+                <a
+                    href="{% url 'invitation:supprimer' invitation.pk %}"
+                    class="btn btn-danger"
+                >
+                    <i class="bi bi-trash"></i>
+                    Supprimer
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

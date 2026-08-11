@@ -32,4 +32,14 @@ path(
     "tables/",
     include("tables.urls")
 ),
+
+    path(
+        "invitations/",
+        include("invitation.urls"),
+    ),
+
+    path(
+    "rapports/",
+    include("rapports.urls"),
+),
 ]
