@@ -6,6 +6,7 @@ from .models import Invitation
 class InvitationForm(forms.ModelForm):
 
     class Meta:
+
         model = Invitation
 
         fields = [
@@ -19,6 +20,7 @@ class InvitationForm(forms.ModelForm):
         ]
 
         widgets = {
+
             "table": forms.Select(
                 attrs={
                     "class": "form-select recherche-table",
@@ -69,11 +71,43 @@ class InvitationForm(forms.ModelForm):
         }
 
         labels = {
+
             "table": "Table de réception",
+
             "nom_invite": "Nom de l'invité",
+
             "telephone": "Téléphone",
+
             "type_invitation": "Type d'invitation",
+
             "nombre_personnes": "Nombre de personnes",
+
             "present": "Présent",
+
             "remarque": "Remarque",
+        }
+
+
+class InvitationPresenceForm(forms.ModelForm):
+
+    class Meta:
+
+        model = Invitation
+
+        fields = [
+            "present",
+        ]
+
+        widgets = {
+
+            "present": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                }
+            ),
+        }
+
+        labels = {
+
+            "present": "Présent",
         }

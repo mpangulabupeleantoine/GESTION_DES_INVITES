@@ -1,213 +1,371 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 
 <head>
 
-```
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            Gestion des invités
+        {% endblock %}
+    </title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+
+        /* =========================================================
+           CONFIGURATION GÉNÉRALE
+        ========================================================= */
+
+    :root {
+    --django-blue: #417690;
+    --django-blue-dark: #31596d;
+    --django-blue-light: #eaf2f6;
+
+    --primary-color: #417690;
+    --primary-dark: #31596d;
+    --background-color: #dcebf2;
+
+    --card-radius: 16px;
+    --soft-shadow: 0 8px 25px rgba(65, 118, 144, 0.10);
+}
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: var(--background-color);
+            color: #212529;
+            font-family:
+                system-ui,
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                "Helvetica Neue",
+                Arial,
+                sans-serif;
+        }
+
+
+        /* =========================================================
+           LIENS
+        ========================================================= */
+
+        a {
+            transition: all 0.2s ease;
+        }
+
+
+        /* =========================================================
+           CONTENEUR DES PAGES D'AUTHENTIFICATION
+        ========================================================= */
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+
+        /* =========================================================
+           CARTE DE CONNEXION / INSCRIPTION
+        ========================================================= */
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            border: none;
+            border-radius: var(--card-radius);
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(13, 110, 253, 0.10);
+            overflow: hidden;
+        }
 
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
 
-<title>
-    {% block title %}
-        Gestion des invités
-    {% endblock %}
-</title>
+        /* =========================================================
+           EN-TÊTE AUTHENTIFICATION
+        ========================================================= */
 
+        .auth-header {
+            text-align: center;
+            padding: 32px 25px 15px;
+        }
 
-<!-- Bootstrap 5 -->
+        .auth-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #12355b;
+            margin-bottom: 8px;
+        }
 
-<link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
->
 
+        /* =========================================================
+           CORPS AUTHENTIFICATION
+        ========================================================= */
+
+        .auth-body {
+            padding: 25px 30px 30px;
+        }
+
+
+        /* =========================================================
+           LABELS DES FORMULAIRES
+        ========================================================= */
 
-<!-- Bootstrap Icons -->
+        .form-label {
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 7px;
+        }
 
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
->
-
-
-<style>
-
-    body {
-
-        min-height: 100vh;
-
-        background: #f4f6f9;
-
-    }
-
-
-    /* Conteneur des pages d'authentification */
-
-    .auth-container {
-
-        min-height: 100vh;
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        padding: 30px 15px;
-
-    }
-
-
-    /* Carte de connexion et d'inscription */
-
-    .auth-card {
-
-        width: 100%;
-
-        max-width: 450px;
-
-        border: none;
-
-        border-radius: 16px;
-
-        box-shadow:
-            0 10px 30px
-            rgba(0, 0, 0, 0.08);
-
-    }
-
-
-    /* En-tête de la carte */
-
-    .auth-header {
-
-        text-align: center;
-
-        padding: 30px 25px 10px;
-
-    }
-
-
-    .auth-header h1 {
-
-        font-size: 28px;
-
-        font-weight: 700;
-
-    }
-
-
-    /* Corps de la carte */
-
-    .auth-body {
-
-        padding: 25px 30px 30px;
-
-    }
-
-
-    /* Labels des formulaires */
-
-    .form-label {
-
-        font-weight: 600;
-
-    }
-
-
-    /* Champs de formulaire */
-
-    .form-control {
-
-        min-height: 48px;
-
-        border-radius: 10px;
-
-    }
-
-
-    /* Boutons principaux */
-
-    .btn-main {
-
-        min-height: 48px;
-
-        border-radius: 10px;
-
-        font-weight: 600;
-
-    }
-
-
-    /* Liens d'authentification */
-
-    .auth-link {
-
-        text-decoration: none;
-
-        font-weight: 600;
-
-    }
-
-
-    /* Barre de navigation du dashboard */
-
-    .dashboard-navbar {
-
-        box-shadow:
-            0 2px 10px
-            rgba(0, 0, 0, 0.08);
-
-    }
-
-
-    /* Contenu du dashboard */
-
-    .dashboard-content {
-
-        padding-top: 40px;
-
-    }
-
-
-    /* Cartes du dashboard */
-
-    .dashboard-card {
-
-        border: none;
-
-        border-radius: 15px;
-
-        box-shadow:
-            0 8px 25px
-            rgba(0, 0, 0, 0.07);
-
-    }
-
-</style>
-```
+
+        /* =========================================================
+           CHAMPS DES FORMULAIRES
+        ========================================================= */
+
+        .form-control,
+        .form-select {
+            min-height: 48px;
+            border-radius: 10px;
+            border: 1px solid #ced4da;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+        }
+
+
+        /* =========================================================
+           BOUTONS PRINCIPAUX
+        ========================================================= */
+
+        .btn-main {
+            min-height: 48px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================================
+           LIENS AUTHENTIFICATION
+        ========================================================= */
+
+        .auth-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .auth-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+
+        /* =========================================================
+           BARRE DE NAVIGATION
+        ========================================================= */
+
+        .dashboard-navbar {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* =========================================================
+           CONTENU DU DASHBOARD
+        ========================================================= */
+
+        .dashboard-content {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+
+        /* =========================================================
+           CARTES GÉNÉRALES DU DASHBOARD
+        ========================================================= */
+
+        .dashboard-card {
+            border: none;
+            border-radius: var(--card-radius);
+            background: #ffffff;
+            box-shadow: var(--soft-shadow);
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(13, 110, 253, 0.12);
+        }
+
+
+        /* =========================================================
+           CARTES STATISTIQUES
+        ========================================================= */
+
+        .stat-card {
+            border: none;
+            border-radius: var(--card-radius);
+            background: #ffffff;
+            box-shadow: var(--soft-shadow);
+            overflow: hidden;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(13, 110, 253, 0.14);
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 1.5rem;
+        }
+
+
+        /* =========================================================
+           TABLEAUX
+        ========================================================= */
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #495057;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+        }
+
+
+        /* =========================================================
+           BADGES
+        ========================================================= */
+
+        .badge {
+            font-weight: 600;
+            padding: 0.5em 0.7em;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 768px) {
+
+            .auth-container {
+                padding: 20px 12px;
+            }
+
+            .auth-body {
+                padding: 22px 20px 25px;
+            }
+
+            .auth-header {
+                padding: 25px 20px 10px;
+            }
+
+            .auth-header h1 {
+                font-size: 24px;
+            }
+
+            .dashboard-content {
+                padding-top: 25px;
+                padding-bottom: 25px;
+            }
+
+            .stat-card {
+                margin-bottom: 5px;
+            }
+        }
+
+
+        @media (max-width: 576px) {
+
+            .auth-card {
+                border-radius: 13px;
+            }
+
+            .auth-header h1 {
+                font-size: 22px;
+            }
+
+            .form-control,
+            .form-select,
+            .btn-main {
+                min-height: 46px;
+            }
+
+            .dashboard-content {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+
+    </style>
 
 </head>
 
+
 <body>
 
-```
-{% block content %}
-
-{% endblock %}
+    {% block content %}
+    {% endblock %}
 
 
-<!-- Bootstrap JavaScript -->
-
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
-```
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 </body>
 

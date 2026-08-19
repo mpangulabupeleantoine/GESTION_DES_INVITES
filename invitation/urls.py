@@ -1,5 +1,4 @@
 from django.urls import path
-
 from . import views
 
 
@@ -33,8 +32,15 @@ urlpatterns = [
     ),
 
     path(
+        "<int:pk>/presence/",
+        views.invitation_presence,
+        name="presence",
+    ),
+
+    path(
         "<int:pk>/supprimer/",
         views.invitation_supprimer,
         name="supprimer",
     ),
+
 ]

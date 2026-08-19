@@ -2,7 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import InvitationForm
+from .forms import InvitationForm, InvitationPresenceForm
 from .models import Invitation
 
 
@@ -59,6 +59,10 @@ def invitation_liste(request):
 @login_required
 def invitation_creer(request):
 
+    # Seul le super-utilisateur peut créer
+    if not request.user.is_superuser:
+        return redirect("invitation:liste")
+
     if request.method == "POST":
 
         form = InvitationForm(request.POST)
@@ -81,6 +85,7 @@ def invitation_creer(request):
         {
             "form": form,
             "titre": "Créer une invitation",
+            "est_superuser": True,
         },
     )
 
@@ -101,6 +106,7 @@ def invitation_detail(request, pk):
         "invitation/detail.html",
         {
             "invitation": invitation,
+            "est_superuser": request.user.is_superuser,
         },
     )
 
@@ -113,16 +119,86 @@ def invitation_modifier(request, pk):
         pk=pk,
     )
 
+    # =========================================================
+    # SUPER-UTILISATEUR
+    # Modification complète
+    # =========================================================
+
+    if request.user.is_superuser:
+
+        if request.method == "POST":
+
+            form = InvitationForm(
+                request.POST,
+                instance=invitation,
+            )
+
+            if form.is_valid():
+
+                form.save()
+
+                return redirect(
+                    "invitation:detail",
+                    pk=invitation.pk,
+                )
+
+        else:
+
+            form = InvitationForm(
+                instance=invitation
+            )
+
+        return render(
+            request,
+            "invitation/formulaire.html",
+            {
+                "form": form,
+                "titre": "Modifier l'invitation",
+                "invitation": invitation,
+                "est_superuser": True,
+            },
+        )
+
+    # =========================================================
+    # UTILISATEUR SIMPLE
+    # Il est redirigé vers la modification de présence
+    # =========================================================
+
+    return redirect(
+        "invitation:presence",
+        pk=invitation.pk,
+    )
+
+
+@login_required
+def invitation_presence(request, pk):
+
+    invitation = get_object_or_404(
+        Invitation,
+        pk=pk,
+    )
+
+    # =========================================================
+    # UTILISATEUR CONNECTÉ
+    # Modification de la présence uniquement
+    # =========================================================
+
     if request.method == "POST":
 
-        form = InvitationForm(
+        form = InvitationPresenceForm(
             request.POST,
             instance=invitation,
         )
 
         if form.is_valid():
 
-            form.save()
+            # On sauvegarde d'abord le formulaire
+            # puis uniquement le champ "present"
+            invitation = form.save(commit=False)
+
+            invitation.save(
+                update_fields=["present"]
+            )
 
             return redirect(
                 "invitation:detail",
@@ -131,23 +207,33 @@ def invitation_modifier(request, pk):
 
     else:
 
-        form = InvitationForm(
+        form = InvitationPresenceForm(
             instance=invitation
         )
 
     return render(
         request,
-        "invitation/formulaire.html",
+        "invitation/presence.html",
         {
             "form": form,
-            "titre": "Modifier l'invitation",
             "invitation": invitation,
+            "est_superuser": request.user.is_superuser,
         },
     )
 
 
 @login_required
 def invitation_supprimer(request, pk):
+
+    # =========================================================
+    # SEUL LE SUPER-UTILISATEUR PEUT SUPPRIMER
+    # =========================================================
+
+    if not request.user.is_superuser:
+
+        return redirect(
+            "invitation:liste"
+        )
 
     invitation = get_object_or_404(
         Invitation,
@@ -167,5 +253,6 @@ def invitation_supprimer(request, pk):
         "invitation/supprimer.html",
         {
             "invitation": invitation,
+            "est_superuser": True,
         },
     )

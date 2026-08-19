@@ -1,28 +1,37 @@
-```html
 {% extends "accounts/base.html" %}
 
 {% block title %}
-Tableau de bord
+    Tableau de bord
 {% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<div class="container-fluid dashboard-content">
 
-    <!-- ========================================================= -->
-    <!-- EN-TÊTE DU TABLEAU DE BORD -->
-    <!-- ========================================================= -->
+    <!-- =========================================================
+         EN-TÊTE
+    ========================================================== -->
 
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
         <div>
 
-            <h1 class="h3 fw-bold mb-1">
-                <i class="bi bi-speedometer2"></i>
-                Tableau de bord
-            </h1>
+            <div class="d-flex align-items-center gap-2 mb-1">
 
-            <p class="text-muted mb-0">
+                <div
+                    class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center"
+                    style="width: 42px; height: 42px;"
+                >
+                    <i class="bi bi-speedometer2 fs-5"></i>
+                </div>
+
+                <h1 class="h3 fw-bold mb-0">
+                    Tableau de bord
+                </h1>
+
+            </div>
+
+            <p class="text-muted mb-0 ms-1">
                 Bienvenue, {{ request.user.username }}.
                 Voici l'état actuel de votre gestion des invités.
             </p>
@@ -35,7 +44,7 @@ Tableau de bord
                 href="{% url 'accounts:logout' %}"
                 class="btn btn-outline-danger"
             >
-                <i class="bi bi-box-arrow-right"></i>
+                <i class="bi bi-box-arrow-right me-1"></i>
                 Déconnexion
             </a>
 
@@ -44,250 +53,301 @@ Tableau de bord
     </div>
 
 
-    <!-- ========================================================= -->
-    <!-- MESSAGE PRINCIPAL -->
-    <!-- ========================================================= -->
+  <!-- =========================================================
+     BANDEAU D'ACCUEIL
+========================================================== -->
 
-    <div class="card shadow-sm border-0 mb-4">
+<div
+    class="mb-4"
+    style="
+        background: #417690;
+        border-radius: 8px;
+        padding: 18px 24px;
+        color: white;
+    "
+>
 
-        <div class="card-body p-4">
+    <h2
+        class="h5 fw-bold mb-1"
+        style="color: white;"
+    >
+        Gestion des invités
+    </h2>
 
-            <div class="row align-items-center">
+    <p
+        class="mb-0"
+        style="color: rgba(255,255,255,0.85);"
+    >
+        Gérez vos événements, vos tables, vos invitations
+        et vos rapports depuis un seul espace.
+    </p>
 
-                <div class="col-lg-8">
+</div>
 
-                    <h2 class="h4 fw-bold mb-2">
-                        Gestion des invités
-                    </h2>
+<!-- =========================================================
+     STATISTIQUES PRINCIPALES
+========================================================== -->
 
-                    <p class="text-muted mb-0">
-                        Gérez vos événements, vos tables, vos invitations
-                        et vos rapports depuis un seul espace.
-                    </p>
-
-                </div>
-
-                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-
-                    <i
-                        class="bi bi-calendar-check"
-                        style="font-size: 4rem;"
-                    ></i>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ========================================================= -->
-    <!-- STATISTIQUES PRINCIPALES -->
-    <!-- ========================================================= -->
-
-    <div class="row g-4 mb-4">
+<div class="row g-4 mb-5">
 
 
-        <!-- ÉVÉNEMENTS -->
+    <!-- =====================================================
+         1. INVITATIONS
+    ====================================================== -->
 
-        <div class="col-md-6 col-xl-3">
+    <div class="col-12 col-md-6 col-xl-3">
 
-            <div class="card shadow-sm border-0 h-100">
+        <a
+            href="{% url 'invitation:liste' %}"
+            class="text-decoration-none"
+        >
 
-                <div class="card-body">
+            <div class="stat-card h-100">
 
-                    <div class="d-flex justify-content-between align-items-start">
-
-                        <div>
-
-                            <p class="text-muted mb-1">
-                                Événements
-                            </p>
-
-                            <h2 class="fw-bold mb-0">
-                                {{ nombre_evenements }}
-                            </h2>
-
-                        </div>
-
-                        <div class="fs-1 text-primary">
-
-                            <i class="bi bi-calendar-event"></i>
-
-                        </div>
-
-                    </div>
-
-                    <a
-                        href="{% url 'evenement:liste' %}"
-                        class="btn btn-sm btn-outline-primary mt-3"
-                    >
-                        <i class="bi bi-arrow-right"></i>
-                        Gérer les événements
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- TABLES -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="card shadow-sm border-0 h-100">
-
-                <div class="card-body">
+                <div class="card-body p-4">
 
                     <div class="d-flex justify-content-between align-items-start">
 
                         <div>
 
-                            <p class="text-muted mb-1">
-                                Tables
-                            </p>
-
-                            <h2 class="fw-bold mb-0">
-                                {{ nombre_tables }}
-                            </h2>
-
-                        </div>
-
-                        <div class="fs-1 text-success">
-
-                            <i class="bi bi-grid-3x3-gap"></i>
-
-                        </div>
-
-                    </div>
-
-                    <a
-                        href="{% url 'tables:liste' %}"
-                        class="btn btn-sm btn-outline-success mt-3"
-                    >
-                        <i class="bi bi-arrow-right"></i>
-                        Gérer les tables
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- INVITATIONS -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="card shadow-sm border-0 h-100">
-
-                <div class="card-body">
-
-                    <div class="d-flex justify-content-between align-items-start">
-
-                        <div>
-
-                            <p class="text-muted mb-1">
+                            <p class="text-muted fw-semibold mb-2">
                                 Invitations
                             </p>
 
-                            <h2 class="fw-bold mb-0">
+                            <h2 class="display-6 fw-bold text-dark mb-1">
                                 {{ nombre_invitations }}
                             </h2>
 
+                            <span
+                                class="small fw-semibold"
+                                style="color: #31596d;"
+                            >
+                                Gérer les invitations
+                                <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+
                         </div>
 
-                        <div class="fs-1 text-warning">
-
+                        <div
+                            class="stat-icon"
+                            style="
+                                background: #fff3cd;
+                                color: #417690;
+                            "
+                        >
                             <i class="bi bi-envelope-paper"></i>
-
                         </div>
 
                     </div>
-
-                    <a
-                        href="{% url 'invitation:liste' %}"
-                        class="btn btn-sm btn-outline-warning mt-3"
-                    >
-                        <i class="bi bi-arrow-right"></i>
-                        Gérer les invitations
-                    </a>
 
                 </div>
 
             </div>
 
-        </div>
+        </a>
+
+    </div>
 
 
-        <!-- RAPPORTS -->
+    <!-- =====================================================
+         2. TABLES
+    ====================================================== -->
 
-        <div class="col-md-6 col-xl-3">
+    <div class="col-12 col-md-6 col-xl-3">
 
-            <div class="card shadow-sm border-0 h-100">
+        <a
+            href="{% url 'tables:liste' %}"
+            class="text-decoration-none"
+        >
 
-                <div class="card-body">
+            <div class="stat-card h-100">
+
+                <div class="card-body p-4">
 
                     <div class="d-flex justify-content-between align-items-start">
 
                         <div>
 
-                            <p class="text-muted mb-1">
-                                Rapports
+                            <p class="text-muted fw-semibold mb-2">
+                                Tables
                             </p>
 
-                            <h2 class="fw-bold mb-0">
-                                <i class="bi bi-bar-chart-line"></i>
+                            <h2 class="display-6 fw-bold text-dark mb-1">
+                                {{ nombre_tables }}
                             </h2>
+
+                            <span
+                                class="small fw-semibold"
+                                style="color: #31596d;"
+                            >
+                                Gérer les tables
+                                <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
 
                         </div>
 
-                        <div class="fs-1 text-danger">
-
-                            <i class="bi bi-file-earmark-bar-graph"></i>
-
+                        <div
+                            class="stat-icon"
+                            style="
+                                background: #d1e7dd;
+                                color: #417690;
+                            "
+                        >
+                            <i class="bi bi-grid-3x3-gap"></i>
                         </div>
 
                     </div>
-
-                    <a
-                        href="{% url 'rapports:accueil' %}"
-                        class="btn btn-sm btn-outline-danger mt-3"
-                    >
-                        <i class="bi bi-arrow-right"></i>
-                        Consulter les rapports
-                    </a>
 
                 </div>
 
             </div>
 
-        </div>
+        </a>
 
     </div>
 
 
-    <!-- ========================================================= -->
-    <!-- ÉVÉNEMENTS RÉCENTS -->
-    <!-- ========================================================= -->
+    <!-- =====================================================
+         3. RAPPORTS
+    ====================================================== -->
 
-    <div class="card shadow-sm border-0">
+    <div class="col-12 col-md-6 col-xl-3">
 
-        <div class="card-body p-4">
+        <a
+            href="{% url 'rapports:accueil' %}"
+            class="text-decoration-none"
+        >
+
+            <div class="stat-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted fw-semibold mb-2">
+                                Rapports
+                            </p>
+
+                            <h2 class="display-6 fw-bold text-dark mb-1">
+                                <i class="bi bi-bar-chart-line"></i>
+                            </h2>
+
+                            <span
+                                class="small fw-semibold"
+                                style="color: #31596d;"
+                            >
+                                Consulter les rapports
+                                <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="stat-icon"
+                            style="
+                                background: #f8d7da;
+                                color: #417690;
+                            "
+                        >
+                            <i class="bi bi-file-earmark-bar-graph"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         4. ÉVÉNEMENTS
+    ====================================================== -->
+
+    <div class="col-12 col-md-6 col-xl-3">
+
+        <a
+            href="{% url 'evenement:liste' %}"
+            class="text-decoration-none"
+        >
+
+            <div class="stat-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted fw-semibold mb-2">
+                                Événements
+                            </p>
+
+                            <h2 class="display-6 fw-bold text-dark mb-1">
+                                {{ nombre_evenements }}
+                            </h2>
+
+                            <span
+                                class="small fw-semibold"
+                                style="color: #31596d;"
+                            >
+                                Gérer les événements
+                                <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="stat-icon"
+                            style="
+                                background: #cfe2ff;
+                                color: #417690;
+                            "
+                        >
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+    <!-- =========================================================
+         ÉVÉNEMENTS RÉCENTS
+    ========================================================== -->
+
+    <div class="dashboard-card">
+
+        <div class="card-body p-3 p-md-4">
+
+
+            <!-- EN-TÊTE -->
 
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
                 <div>
 
-                    <h4 class="fw-bold mb-1">
-                        <i class="bi bi-clock-history"></i>
-                        Événements récents
-                    </h4>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+
+                        <i class="bi bi-clock-history text-primary fs-5"></i>
+
+                        <h4 class="fw-bold mb-0">
+                            Événements récents
+                        </h4>
+
+                    </div>
 
                     <p class="text-muted mb-0">
                         Les derniers événements enregistrés.
@@ -297,10 +357,10 @@ Tableau de bord
 
                 <a
                     href="{% url 'evenement:liste' %}"
-                    class="btn btn-outline-primary btn-sm mt-2 mt-md-0"
+                    class="btn btn-outline-primary btn-sm mt-3 mt-md-0"
                 >
                     Voir tous
-                    <i class="bi bi-arrow-right"></i>
+                    <i class="bi bi-arrow-right ms-1"></i>
                 </a>
 
             </div>
@@ -308,11 +368,15 @@ Tableau de bord
 
             {% if evenements_recents %}
 
+                <!-- =================================================
+                     TABLEAU
+                ================================================== -->
+
                 <div class="table-responsive">
 
                     <table class="table table-hover align-middle">
 
-                        <thead>
+                        <thead class="table-light">
 
                             <tr>
 
@@ -351,9 +415,11 @@ Tableau de bord
                                 <tr>
 
                                     <td>
+
                                         <strong>
                                             {{ evenement.nom }}
                                         </strong>
+
                                     </td>
 
                                     <td>
@@ -404,7 +470,7 @@ Tableau de bord
                                             href="{% url 'evenement:detail' evenement.pk %}"
                                             class="btn btn-sm btn-outline-primary"
                                         >
-                                            <i class="bi bi-eye"></i>
+                                            <i class="bi bi-eye me-1"></i>
                                             Voir
                                         </a>
 
@@ -420,20 +486,28 @@ Tableau de bord
 
                 </div>
 
+
             {% else %}
+
+
+                <!-- =================================================
+                     AUCUN ÉVÉNEMENT
+                ================================================== -->
 
                 <div class="text-center py-5">
 
-                    <i
-                        class="bi bi-calendar-x text-muted"
-                        style="font-size: 3rem;"
-                    ></i>
+                    <div
+                        class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-3"
+                        style="width: 70px; height: 70px;"
+                    >
+                        <i class="bi bi-calendar-x fs-2"></i>
+                    </div>
 
-                    <h5 class="mt-3">
+                    <h5 class="fw-bold">
                         Aucun événement
                     </h5>
 
-                    <p class="text-muted">
+                    <p class="text-muted mb-4">
                         Commencez par créer votre premier événement.
                     </p>
 
@@ -441,7 +515,7 @@ Tableau de bord
                         href="{% url 'evenement:creer' %}"
                         class="btn btn-primary"
                     >
-                        <i class="bi bi-plus-lg"></i>
+                        <i class="bi bi-plus-lg me-1"></i>
                         Créer un événement
                     </a>
 
@@ -456,4 +530,3 @@ Tableau de bord
 </div>
 
 {% endblock %}
-```
