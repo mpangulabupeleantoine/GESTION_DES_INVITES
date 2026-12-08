@@ -4,11 +4,14 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from .forms import RegisterForm
-
 from evenement.models import Evenement
 from tables.models import TableReception
 from invitation.models import Invitation
 
+
+# =========================================================
+# CONNEXION
+# =========================================================
 
 def login_view(request):
 
@@ -39,11 +42,28 @@ def login_view(request):
             "Nom d'utilisateur ou mot de passe incorrect."
         )
 
+        return render(
+            request,
+            "accounts/auth.html",
+            {
+                "mode": "login",
+                "page_title": "Connexion",
+            }
+        )
+
     return render(
         request,
-        "accounts/login.html"
+        "accounts/auth.html",
+        {
+            "mode": "login",
+            "page_title": "Connexion",
+        }
     )
 
+
+# =========================================================
+# INSCRIPTION
+# =========================================================
 
 def register_view(request):
 
@@ -70,12 +90,18 @@ def register_view(request):
 
     return render(
         request,
-        "accounts/register.html",
+        "accounts/auth.html",
         {
-            "form": form
+            "mode": "register",
+            "page_title": "Créer un compte",
+            "form": form,
         }
     )
 
+
+# =========================================================
+# DÉCONNEXION
+# =========================================================
 
 def logout_view(request):
 
@@ -85,6 +111,10 @@ def logout_view(request):
         "accounts:login"
     )
 
+
+# =========================================================
+# TABLEAU DE BORD
+# =========================================================
 
 @login_required
 def dashboard_view(request):

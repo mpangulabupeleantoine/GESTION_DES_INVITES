@@ -1,0 +1,1150 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}
+    {{ page_title|default:"Gestion des invités" }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   PAGE AUTHENTIFICATION
+========================================================= */
+
+.auth-page {
+    min-height: calc(100vh - 80px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+}
+
+
+/* =========================================================
+   CARTE PRINCIPALE
+========================================================= */
+
+.auth-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 950px;
+
+    min-height: 650px;
+
+    background: #ffffff;
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 70px rgba(49, 89, 109, 0.20);
+}
+
+
+/* =========================================================
+   PANNEAU CONNEXION
+========================================================= */
+
+.auth-login-panel {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 50%;
+    height: 100%;
+
+    padding: 55px 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   PANNEAU INSCRIPTION
+========================================================= */
+
+.auth-register-panel {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 50%;
+    height: 100%;
+
+    padding: 45px 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   CONTENU DES FORMULAIRES
+========================================================= */
+
+.auth-form-content {
+    width: 100%;
+    max-width: 390px;
+}
+
+
+/* =========================================================
+   TITRES
+========================================================= */
+
+.auth-form-content h1 {
+    color: #12355b;
+
+    font-size: 36px;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+
+.auth-form-subtitle {
+    color: #667085;
+
+    margin-bottom: 28px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.auth-form-content .form-label {
+    font-weight: 600;
+
+    color: #344054;
+
+    margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   CHAMPS
+========================================================= */
+
+.auth-form-content .form-control {
+    min-height: 50px;
+
+    border-radius: 12px;
+
+    border: 1px solid #d0d5dd;
+
+    padding: 12px 15px;
+}
+
+
+.auth-form-content .form-control:focus {
+    border-color: #417690;
+
+    box-shadow:
+        0 0 0 4px rgba(65, 118, 144, 0.12);
+}
+
+
+/* =========================================================
+   BOUTON PRINCIPAL
+========================================================= */
+
+.auth-main-button {
+    min-height: 50px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #417690;
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+
+.auth-main-button:hover {
+    background: #31596d;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   LIENS
+========================================================= */
+
+.auth-switch-link {
+    color: #417690;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+
+.auth-switch-link:hover {
+    color: #31596d;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   PANNEAU BLEU
+========================================================= */
+
+.auth-overlay {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 50%;
+    height: 100%;
+
+    z-index: 10;
+
+    background:
+        linear-gradient(
+            135deg,
+            #417690,
+            #31596d
+        );
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 50px;
+
+    border-radius: 30px;
+
+    transition:
+        transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+
+/* =========================================================
+   DÉPLACEMENT DU PANNEAU BLEU
+========================================================= */
+
+.auth-box.register-mode .auth-overlay {
+    transform: translateX(-100%);
+}
+
+
+/* =========================================================
+   CONTENU DU PANNEAU BLEU
+========================================================= */
+
+.auth-overlay-content {
+    width: 100%;
+
+    max-width: 330px;
+}
+
+
+.auth-overlay h2 {
+    font-size: 42px;
+
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+
+.auth-overlay p {
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    opacity: 0.92;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   BOUTON PANNEAU BLEU
+========================================================= */
+
+.auth-overlay-button {
+    min-width: 170px;
+
+    min-height: 48px;
+
+    padding: 10px 25px;
+
+    border-radius: 25px;
+
+    background: transparent;
+
+    border: 2px solid #ffffff;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+}
+
+
+.auth-overlay-button:hover {
+    background: #ffffff;
+
+    color: #31596d;
+}
+
+
+/* =========================================================
+   ERREURS
+========================================================= */
+
+.auth-error {
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+.auth-field-error {
+    color: #dc3545;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   MOT DE PASSE
+========================================================= */
+
+.password-wrapper {
+    position: relative;
+}
+
+
+.password-toggle {
+    position: absolute;
+
+    right: 12px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    color: #417690;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    z-index: 2;
+}
+
+
+.password-wrapper .form-control {
+    padding-right: 85px;
+}
+
+
+/* =========================================================
+   FORMULAIRE INSCRIPTION
+   PETITE RÉDUCTION DES ESPACEMENTS
+========================================================= */
+
+.auth-register-panel .auth-form-subtitle {
+    margin-bottom: 22px;
+}
+
+
+.auth-register-panel .mb-3 {
+    margin-bottom: 16px !important;
+}
+
+
+.auth-register-panel .mb-4 {
+    margin-bottom: 20px !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLETTE
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .auth-page {
+        padding: 30px 15px;
+    }
+
+
+    .auth-box {
+        max-width: 850px;
+
+        min-height: 650px;
+    }
+
+
+    .auth-login-panel,
+    .auth-register-panel {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+
+    .auth-overlay {
+        padding: 35px;
+    }
+
+
+    .auth-overlay h2 {
+        font-size: 34px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .auth-page {
+        min-height: auto;
+
+        padding: 20px 12px;
+    }
+
+
+    .auth-box {
+        max-width: 500px;
+
+        min-height: auto;
+
+        overflow: hidden;
+
+        border-radius: 22px;
+    }
+
+
+    /* -----------------------------------------
+       CONNEXION
+    ----------------------------------------- */
+
+    .auth-login-panel {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        height: auto;
+
+        min-height: 620px;
+
+        padding: 40px 25px;
+
+        display: flex;
+    }
+
+
+    /* -----------------------------------------
+       INSCRIPTION
+    ----------------------------------------- */
+
+    .auth-register-panel {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        height: auto;
+
+        min-height: 700px;
+
+        padding: 40px 25px;
+
+        display: none;
+    }
+
+
+    /* -----------------------------------------
+       MODE INSCRIPTION
+    ----------------------------------------- */
+
+    .auth-box.register-mode .auth-login-panel {
+        display: none;
+    }
+
+
+    .auth-box.register-mode .auth-register-panel {
+        display: flex;
+    }
+
+
+    /* -----------------------------------------
+       PANNEAU BLEU
+    ----------------------------------------- */
+
+    .auth-overlay {
+        display: none;
+    }
+
+
+    .auth-form-content {
+        max-width: 420px;
+    }
+
+
+    .auth-form-content h1 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* =========================================================
+   PETITS TÉLÉPHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .auth-page {
+        padding: 10px;
+    }
+
+
+    .auth-box {
+        border-radius: 18px;
+    }
+
+
+    .auth-login-panel,
+    .auth-register-panel {
+        padding: 35px 20px;
+    }
+
+
+    .auth-login-panel {
+        min-height: 600px;
+    }
+
+
+    .auth-register-panel {
+        min-height: 680px;
+    }
+
+
+    .auth-form-content h1 {
+        font-size: 27px;
+    }
+
+
+    .auth-form-subtitle {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+
+
+<div class="auth-page">
+
+    <div
+        class="auth-box {% if mode == 'register' %}register-mode{% endif %}"
+        id="authBox"
+    >
+
+
+        <!-- =====================================================
+             CONNEXION
+        ====================================================== -->
+
+        <section class="auth-login-panel">
+
+            <div class="auth-form-content">
+
+                <h1>
+                    Connexion
+                </h1>
+
+
+                <p class="auth-form-subtitle">
+                    Connectez-vous à votre compte
+                    pour accéder à la gestion des invités.
+                </p>
+
+
+                {% if messages and mode != "register" %}
+
+                    {% for message in messages %}
+
+                        <div class="alert alert-danger auth-error">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <form
+                    method="post"
+                    action="{% url 'accounts:login' %}"
+                >
+
+                    {% csrf_token %}
+
+
+                    <div class="mb-3">
+
+                        <label
+                            for="login_username"
+                            class="form-label"
+                        >
+                            Nom utilisateur
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="login_username"
+                            name="username"
+                            class="form-control"
+                            placeholder="Votre nom utilisateur"
+                            required
+                            autocomplete="username"
+                        >
+
+                    </div>
+
+
+                    <div class="mb-4">
+
+                        <label
+                            for="login_password"
+                            class="form-label"
+                        >
+                            Mot de passe
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="login_password"
+                                name="password"
+                                class="form-control"
+                                placeholder="Votre mot de passe"
+                                required
+                                autocomplete="current-password"
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="login_password"
+                            >
+                                Afficher
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn auth-main-button w-100"
+                    >
+                        Se connecter
+                    </button>
+
+                </form>
+
+
+                <div class="text-center mt-4">
+
+                    <span class="text-muted">
+                        Vous n'avez pas encore de compte ?
+                    </span>
+
+                    <br>
+
+                    <a
+                        href="#"
+                        class="auth-switch-link"
+                        id="showRegister"
+                    >
+                        Créer un compte
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             INSCRIPTION
+        ====================================================== -->
+
+        <section class="auth-register-panel">
+
+            <div class="auth-form-content">
+
+                <h1>
+                    Créer un compte
+                </h1>
+
+
+                <p class="auth-form-subtitle">
+                    Créez votre compte pour accéder
+                    à la gestion des invités.
+                </p>
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger auth-error">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <form
+                    method="post"
+                    action="{% url 'accounts:register' %}"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- NOM UTILISATEUR -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="{{ form.username.id_for_label }}"
+                            class="form-label"
+                        >
+                            Nom utilisateur
+                        </label>
+
+
+                        {{ form.username }}
+
+
+                        {% for error in form.username.errors %}
+
+                            <div class="auth-field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- MOT DE PASSE -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="{{ form.password1.id_for_label }}"
+                            class="form-label"
+                        >
+                            Mot de passe
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            {{ form.password1 }}
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="{{ form.password1.id_for_label }}"
+                            >
+                                Afficher
+                            </button>
+
+                        </div>
+
+
+                        {% for error in form.password1.errors %}
+
+                            <div class="auth-field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CONFIRMATION -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="{{ form.password2.id_for_label }}"
+                            class="form-label"
+                        >
+                            Confirmation du mot de passe
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            {{ form.password2 }}
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="{{ form.password2.id_for_label }}"
+                            >
+                                Afficher
+                            </button>
+
+                        </div>
+
+
+                        {% for error in form.password2.errors %}
+
+                            <div class="auth-field-error">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn auth-main-button w-100"
+                    >
+                        Créer mon compte
+                    </button>
+
+                </form>
+
+
+                <div class="text-center mt-4">
+
+                    <span class="text-muted">
+                        Vous avez déjà un compte ?
+                    </span>
+
+                    <br>
+
+                    <a
+                        href="#"
+                        class="auth-switch-link"
+                        id="showLogin"
+                    >
+                        Se connecter
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PANNEAU BLEU
+        ====================================================== -->
+
+        <div class="auth-overlay">
+
+            <div class="auth-overlay-content">
+
+                <h2 id="overlayTitle">
+                    Bienvenue !
+                </h2>
+
+
+                <p id="overlayText">
+                    Ravi de vous revoir.
+                    Connectez-vous ou créez un compte pour accéder
+                    au site.
+                </p>
+
+
+                <button
+                    type="button"
+                    class="auth-overlay-button"
+                    id="overlayButton"
+                >
+                    Créer un compte
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const authBox =
+            document.getElementById("authBox");
+
+        const showRegister =
+            document.getElementById("showRegister");
+
+        const showLogin =
+            document.getElementById("showLogin");
+
+        const overlayButton =
+            document.getElementById("overlayButton");
+
+        const overlayTitle =
+            document.getElementById("overlayTitle");
+
+        const overlayText =
+            document.getElementById("overlayText");
+
+
+        /* =====================================================
+           INSCRIPTION
+        ===================================================== */
+
+        function showRegisterPanel() {
+
+            authBox.classList.add(
+                "register-mode"
+            );
+
+            overlayTitle.textContent =
+                "Bienvenue !";
+
+            overlayText.textContent =
+                "Créez votre compte et commencez à gérer vos invités facilement.";
+
+            overlayButton.textContent =
+                "Se connecter";
+        }
+
+
+        /* =====================================================
+           CONNEXION
+        ===================================================== */
+
+        function showLoginPanel() {
+
+            authBox.classList.remove(
+                "register-mode"
+            );
+
+            overlayTitle.textContent =
+                "Bienvenue !";
+
+            overlayText.textContent =
+                "Ravi de vous revoir. Connectez-vous pour accéder à votre espace de gestion des invités.";
+
+            overlayButton.textContent =
+                "Créer un compte";
+        }
+
+
+        /* =====================================================
+           LIEN INSCRIPTION
+        ===================================================== */
+
+        if (showRegister) {
+
+            showRegister.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    showRegisterPanel();
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           LIEN CONNEXION
+        ===================================================== */
+
+        if (showLogin) {
+
+            showLogin.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    showLoginPanel();
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           BOUTON BLEU
+        ===================================================== */
+
+        if (overlayButton) {
+
+            overlayButton.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        authBox.classList.contains(
+                            "register-mode"
+                        )
+                    ) {
+
+                        showLoginPanel();
+
+                    } else {
+
+                        showRegisterPanel();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           AFFICHER / MASQUER MOT DE PASSE
+        ===================================================== */
+
+        const passwordButtons =
+            document.querySelectorAll(
+                ".password-toggle"
+            );
+
+
+        passwordButtons.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const targetId =
+                            button.dataset.target;
+
+
+                        const input =
+                            document.getElementById(
+                                targetId
+                            );
+
+
+                        if (!input) {
+                            return;
+                        }
+
+
+                        if (
+                            input.type === "password"
+                        ) {
+
+                            input.type = "text";
+
+                            button.textContent =
+                                "Masquer";
+
+                        } else {
+
+                            input.type = "password";
+
+                            button.textContent =
+                                "Afficher";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    }
+
+);
+
+</script>
+
+{% endblock %}
