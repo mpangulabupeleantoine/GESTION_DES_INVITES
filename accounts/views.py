@@ -159,3 +159,4 @@ def dashboard_view(request):
             "evenements_recents": evenements_recents,
         }
     )
+
